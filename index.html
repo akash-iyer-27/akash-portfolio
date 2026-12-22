@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akash Ramanathan Iyer — Student Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Akash Ramanathan Iyer, 1st-semester Computer Science Engineering student at Newton School of Technology."
+  />
+
+  <!-- Favicon stored inside assets/ -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!--
+    Google Fonts:
+    - Fraunces: elegant editorial serif for the name and major headings
+    - Inter: clean modern sans-serif for body text and navigation
+    - JetBrains Mono: technical monospace for numbers, tags, and code snippets
+    Each font also has safe system fallbacks defined in styles.css.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Accessibility: lets keyboard users jump straight past the navbar -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Midnight Blue background blobs so Liquid Glass cards can refract soft light -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-ice"></div>
+    <div class="blob blob-deep"></div>
+    <div class="texture-grid"></div>
+  </div>
+
+  <!-- Full-screen eased cursor spotlight behind all content (disabled on touch & reduced motion) -->
+  <div id="cursor-light" class="cursor-light" aria-hidden="true"></div>
+
+  <!-- Transparent auto-hiding top navigation bar (hides on scroll down, shows on scroll up) -->
+  <header id="site-header" class="site-header">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <!-- Plain text links with subtle blur area behind them -->
+      <ul class="nav-links">
+        <li><a class="nav-link is-active" href="#home" data-section="home">Home</a></li>
+        <li><a class="nav-link" href="#about" data-section="about">About</a></li>
+        <li><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+        <li><a class="nav-link" href="#education" data-section="education">Education</a></li>
+        <li><a class="nav-link" href="#achievements" data-section="achievements">Achievements</a></li>
+        <li><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+      </ul>
+
+      <!-- Secondary Liquid Glass Menu pill button that opens the fullscreen editorial overlay -->
+      <button
+        id="menu-toggle"
+        class="menu-button glass"
+        type="button"
+        aria-expanded="false"
+        aria-controls="fullscreen-menu"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-button-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Cinematic fullscreen navigation overlay -->
+  <div
+    id="fullscreen-menu"
+    class="menu-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Fullscreen site navigation"
+  >
+    <div class="menu-overlay-inner">
+      <div class="menu-overlay-top">
+        <span class="mono-label">NAVIGATION / INDEX</span>
+        <button
+          id="menu-close"
+          class="menu-close glass"
+          type="button"
+          aria-label="Close navigation menu"
+        >
+          <span>Close</span>
+          <span class="close-x" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <ul class="overlay-nav-list">
+        <li style="--stagger: 0;">
+          <a class="overlay-link" href="#home">
+            <span class="overlay-num">01</span>
+            <span class="overlay-title">Home</span>
+          </a>
+        </li>
+        <li style="--stagger: 1;">
+          <a class="overlay-link" href="#about">
+            <span class="overlay-num">02</span>
+            <span class="overlay-title">About</span>
+          </a>
+        </li>
+        <li style="--stagger: 2;">
+          <a class="overlay-link" href="#projects">
+            <span class="overlay-num">03</span>
+            <span class="overlay-title">Projects</span>
+          </a>
+        </li>
+        <li style="--stagger: 3;">
+          <a class="overlay-link" href="#education">
+            <span class="overlay-num">04</span>
+            <span class="overlay-title">Education</span>
+          </a>
+        </li>
+        <li style="--stagger: 4;">
+          <a class="overlay-link" href="#achievements">
+            <span class="overlay-num">05</span>
+            <span class="overlay-title">Achievements</span>
+          </a>
+        </li>
+        <li style="--stagger: 5;">
+          <a class="overlay-link" href="#contact">
+            <span class="overlay-num">06</span>
+            <span class="overlay-title">Contact</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="menu-overlay-footer">
+        <p class="mono-muted">Akash Ramanathan Iyer &middot; Newton School of Technology</p>
+        <p class="mono-muted">Press <kbd>Esc</kbd> to close</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main document content -->
+  <main id="main-content">
+    <!-- =========================================================
+         01 — HERO SECTION (Apple-style pinned scroll transition)
+         ========================================================= -->
+    <section id="home" class="hero-pin-wrapper" data-pin="hero" aria-label="Introduction">
+      <div class="hero-sticky">
+        <!-- Faint static glow fallback shown on touch devices or reduced motion -->
+        <div class="hero-static-glow" aria-hidden="true"></div>
+
+        <div class="hero-inner container">
+          <!-- Asymmetric editorial headline column -->
+          <div class="hero-copy" data-hero-copy>
+            <p class="mono-label hero-label hero-reveal" style="--delay: 0.05s;">
+              <span class="status-dot" aria-hidden="true"></span>
+              STUDENT PORTFOLIO / 2026
+            </p>
+
+            <!-- EDIT: Your full name -->
+            <h1 class="hero-name hero-reveal" style="--delay: 0.16s;">
+              <span class="hero-first">Akash</span>
+              <span class="hero-last">Ramanathan <span class="hero-name-italic">Iyer</span></span>
+            </h1>
+
+            <!-- EDIT: Your role / tagline -->
+            <p class="hero-subtitle hero-reveal" style="--delay: 0.28s;">
+              Computer Science Engineering Student at Newton School of Technology
+            </p>
+
+            <div class="hero-actions hero-reveal" style="--delay: 0.38s;">
+              <a class="btn btn-primary" href="#projects">Explore work</a>
+              <a class="btn btn-glass glass" href="#about">Read my story</a>
+            </div>
+          </div>
+
+          <!-- Larger pure CSS 3D floating glass sculpture positioned behind/beside the name -->
+          <div class="hero-sculpture-stage" data-hero-sculpture aria-hidden="true">
+            <div class="sculpture-glow"></div>
+            <div class="sculpture-float">
+              <div class="prism-scene">
+                <div class="prism-cube">
+                  <div class="prism-face face-front"></div>
+                  <div class="prism-face face-back"></div>
+                  <div class="prism-face face-right"></div>
+                  <div class="prism-face face-left"></div>
+                  <div class="prism-face face-top"></div>
+                  <div class="prism-face face-bottom"></div>
+                </div>
+                <div class="prism-core"></div>
+                <div class="prism-ring ring-one"></div>
+                <div class="prism-ring ring-two"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal animated scroll indicator -->
+        <a class="scroll-indicator" href="#about" aria-label="Scroll to About section" data-hero-scroll>
+          <span class="mono-muted">Scroll</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 — ABOUT SECTION (Text lights up as you scroll + editorial 2-col)
+         ========================================================= -->
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="container about-container">
+        <!-- Subtle ambient glow behind About (no photo, no avatar, no placeholder) -->
+        <div class="about-ambient-glow" aria-hidden="true"></div>
+
+        <div class="section-header reveal">
+          <span class="section-number">02</span>
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+
+        <!-- Apple-style scroll-lit statement: words brighten as they reach center -->
+        <p class="scroll-light-text" data-light-up>
+          Curious by default, learning one concept at a time — from how a computer reads binary to building for the open web.
+        </p>
+
+        <!-- Two-column editorial layout on desktop, stacked on tablet/mobile -->
+        <div class="about-grid">
+          <!-- Left column: intro line + biography -->
+          <div class="about-bio-col bio-block reveal">
+            <!-- EDIT: Your biography -->
+            <p class="bio-lead">
+              I am a 1st-semester Computer Science Engineering student at Newton School of Technology.
+            </p>
+            <p class="bio-body">
+              I love exploring and learning new topics. Right now, I am building strong fundamentals in Python, HTML, CSS, JavaScript, Node.js, and React. Alongside coursework, I have begun my journey into open source — reading issues and raising Pull Requests.
+            </p>
+          </div>
+
+          <!-- Right column: detail rows + currently learning chips -->
+          <div class="about-meta-col">
+            <div class="info-rows reveal">
+              <div class="info-row">
+                <span class="mono-label">EDUCATION</span>
+                <span class="info-value">B.Tech in Computer Science Engineering, Newton School of Technology (1st Semester)</span>
+              </div>
+              <div class="info-row">
+                <span class="mono-label">SCHOOLING</span>
+                <span class="info-value">V. S. Pillay English Medium School and Smt. Nirmala K Thakkar English Medium High School, Hubballi, Karnataka; BASE PU College (Class 11 &ndash; 12). State Board.</span>
+              </div>
+              <div class="info-row">
+                <span class="mono-label">INTERESTS</span>
+                <span class="info-value">Exploring new topics, how computers work, web development, open source</span>
+              </div>
+            </div>
+
+            <div class="meta-divider" aria-hidden="true"></div>
+
+            <div class="learning-block reveal">
+              <p class="mono-label">CURRENTLY LEARNING</p>
+              <!-- EDIT: Add or remove topics as you learn new ones -->
+              <ul class="chip-list" aria-label="Skills and topics currently being learned">
+                <li class="chip glass">Python</li>
+                <li class="chip glass">HTML</li>
+                <li class="chip glass">CSS</li>
+                <li class="chip glass">Node.js</li>
+                <li class="chip glass">React</li>
+                <li class="chip glass">Git &amp; GitHub</li>
+                <li class="chip glass">Terminal</li>
+                <li class="chip glass">Open Source (Issues &amp; PRs)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 — PROJECTS SECTION (Opens directly with heading + horizontal scroller)
+         ========================================================= -->
+    <section id="projects" class="projects-pin-wrapper" data-pin="projects" aria-labelledby="projects-heading">
+      <div class="projects-sticky">
+        <div class="container projects-top-bar">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 id="projects-heading" class="section-title">Projects</h2>
+          </div>
+
+          <!-- Horizontal scroll progress indicator (01 / 04 + thin line) -->
+          <div class="projects-progress-ui" aria-hidden="true">
+            <span id="projects-counter" class="mono-muted">01 / 04</span>
+            <div class="projects-progress-track">
+              <div id="projects-progress-fill" class="projects-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal track: moved smoothly with translate3d() on desktop -->
+        <div class="projects-viewport">
+          <div class="projects-track" data-projects-track>
+            <!-- CARD 01 — REAL PROJECT: The Digital Detective (3-layer flip card) -->
+            <article class="project-card" data-tilt data-demo="converter">
+              <div class="project-card__inner">
+                <!-- FRONT FACE -->
+                <div class="project-card__front glass">
+                  <div class="project-preview preview-detective" aria-hidden="true">
+                    <svg class="preview-svg" viewBox="0 0 640 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="detBg" x1="0" y1="0" x2="640" y2="200" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#0A1220"/>
+                          <stop offset="1" stop-color="#05070B"/>
+                        </linearGradient>
+                        <radialGradient id="detGlow" cx="0.78" cy="0.22" r="0.75">
+                          <stop stop-color="#64D2FF" stop-opacity="0.32"/>
+                          <stop offset="1" stop-color="#64D2FF" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+                      <rect width="640" height="200" fill="url(#detBg)"/>
+                      <rect width="640" height="200" fill="url(#detGlow)"/>
+                      <rect x="34" y="22" width="572" height="156" rx="18" fill="#000000" fill-opacity="0.68" stroke="#FFFFFF" stroke-opacity="0.14"/>
+                      <circle cx="62" cy="48" r="4.5" fill="#F5F5F7" fill-opacity="0.32"/>
+                      <circle cx="78" cy="48" r="4.5" fill="#64D2FF" fill-opacity="0.8"/>
+                      <circle cx="94" cy="48" r="4.5" fill="#2997FF" fill-opacity="0.9"/>
+                      <text x="62" y="88" font-family="JetBrains Mono, monospace" font-size="14" fill="#86868B">$ python3 number_converter.py</text>
+                      <text x="62" y="118" font-family="JetBrains Mono, monospace" font-size="16" fill="#F5F5F7">Decimal: <tspan fill="#64D2FF">25</tspan> &rarr; 11001 &middot; 19</text>
+                      <text x="62" y="148" font-family="JetBrains Mono, monospace" font-size="12" fill="#86868B">9 MISSIONS &middot; NOTES, TABLES &amp; EVIDENCE</text>
+                    </svg>
+                  </div>
+
+                  <div class="project-content">
+                    <div class="project-meta">
+                      <span class="mono-muted">01 &middot; DIWALI ASSIGNMENT &middot; GIT, TERMINAL, PYTHON</span>
+                      <span class="tag-glass">REAL WORK</span>
+                    </div>
+
+                    <h3 class="project-title">The Digital Detective</h3>
+                    <p class="project-description">
+                      My Diwali independent learning assignment. I explored how a computer works, practised the Terminal, learned how an operating system manages files and programs, worked with number systems and text encoding, and used Git and GitHub to publish my work. Each mission has its own folder with notes, tables and evidence.
+                    </p>
+
+                    <details class="mission-details">
+                      <summary class="mission-summary">View all 9 missions</summary>
+                      <ul class="mission-list">
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 01 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 02 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 03 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 04 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 05 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 06 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 07 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 08 &rarr;</a></li>
+                        <li><a href="https://github.com/akash-iyer-27/digital-detective-8028" target="_blank" rel="noopener noreferrer">Mission 09 &rarr;</a></li>
+                      </ul>
+                    </details>
+
+                    <ul class="chip-list compact-chips" aria-label="Technologies used in The Digital Detective">
+                      <li class="chip glass">Git</li>
+                      <li class="chip glass">GitHub</li>
+                      <li class="chip glass">Terminal</li>
+                      <li class="chip glass">Python</li>
+                      <li class="chip glass">Markdown</li>
+                    </ul>
+
+                    <div class="project-links">
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-flip-open
+                        aria-expanded="false"
+                      >
+                        Try the converter
+                      </button>
+                      <a
+                        class="btn btn-glass glass"
+                        href="https://github.com/akash-iyer-27/digital-detective-8028"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BACK FACE (hidden until card flips) -->
+                <div class="project-card__back glass" aria-hidden="true" inert>
+                  <div class="flip-back-header">
+                    <div>
+                      <span class="mono-muted">LIVE DEMO</span>
+                      <h3 class="flip-back-title">The Digital Detective</h3>
+                    </div>
+                    <button class="btn btn-glass glass btn-sm flip-back-btn" type="button" data-flip-close aria-label="Flip card back to project details">
+                      <span aria-hidden="true">&#8634;</span>
+                      <span>Flip back</span>
+                    </button>
+                  </div>
+                  <div class="demo-mount" data-demo-mount></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 02 — REAL PROJECT: Wait A Second (3-layer flip card) -->
+            <article class="project-card" data-tilt data-demo="timer">
+              <div class="project-card__inner">
+                <!-- FRONT FACE -->
+                <div class="project-card__front glass">
+                  <div class="project-preview preview-timer" aria-hidden="true">
+                    <svg class="preview-svg" viewBox="0 0 640 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="timBg" x1="0" y1="0" x2="640" y2="200" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#0B111C"/>
+                          <stop offset="1" stop-color="#050608"/>
+                        </linearGradient>
+                        <radialGradient id="timGlow" cx="0.5" cy="0.5" r="0.65">
+                          <stop stop-color="#2997FF" stop-opacity="0.28"/>
+                          <stop offset="1" stop-color="#2997FF" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+                      <rect width="640" height="200" fill="url(#timBg)"/>
+                      <rect width="640" height="200" fill="url(#timGlow)"/>
+                      <circle cx="320" cy="100" r="62" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="6"/>
+                      <circle cx="320" cy="100" r="62" stroke="#2997FF" stroke-width="6" stroke-dasharray="390" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90 320 100)"/>
+                      <text x="320" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#F5F5F7">25:00</text>
+                      <text x="320" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2" fill="#86868B">FOCUSING</text>
+                    </svg>
+                  </div>
+
+                  <div class="project-content">
+                    <div class="project-meta">
+                      <span class="mono-muted">02 &middot; HACKATHON &middot; TEAM DANAVA &middot; 3RD PLACE &middot; INNOVATEX</span>
+                      <span class="tag-glass">3RD PLACE</span>
+                    </div>
+
+                    <h3 class="project-title">Wait A Second</h3>
+                    <p class="project-description">
+                      A productivity application created to help students eliminate digital distractions and protect deep-focus study sessions. Set your target study duration, and distracting apps and websites are blocked until the timer finishes.
+                    </p>
+
+                    <!-- EDIT: remove any technology you did not actually use -->
+                    <ul class="chip-list compact-chips" aria-label="Technologies used in Wait A Second">
+                      <li class="chip glass">Kotlin</li>
+                      <li class="chip glass">Android Accessibility Service</li>
+                      <li class="chip glass">TensorFlow Lite</li>
+                      <li class="chip glass">SQLite</li>
+                      <li class="chip glass">Chrome Extension (Manifest V3)</li>
+                      <li class="chip glass">Node.js</li>
+                      <li class="chip glass">Express</li>
+                      <li class="chip glass">MongoDB</li>
+                    </ul>
+
+                    <div class="project-links">
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-flip-open
+                        aria-expanded="false"
+                      >
+                        Start a focus session
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BACK FACE (hidden until card flips) -->
+                <div class="project-card__back glass" aria-hidden="true" inert>
+                  <div class="flip-back-header">
+                    <div>
+                      <span class="mono-muted">LIVE DEMO</span>
+                      <h3 class="flip-back-title">Wait A Second</h3>
+                    </div>
+                    <button class="btn btn-glass glass btn-sm flip-back-btn" type="button" data-flip-close aria-label="Flip card back to project details">
+                      <span aria-hidden="true">&#8634;</span>
+                      <span>Flip back</span>
+                    </button>
+                  </div>
+                  <div class="demo-mount" data-demo-mount></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 03 — REAL PROJECT: Robosoccer Robot (3-layer flip card) -->
+            <article class="project-card" data-tilt data-demo="soccer">
+              <div class="project-card__inner">
+                <!-- FRONT FACE -->
+                <div class="project-card__front glass">
+                  <div class="project-preview preview-soccer" aria-hidden="true">
+                    <svg class="preview-svg" viewBox="0 0 640 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="640" height="200" fill="#14161A"/>
+                      <rect x="44" y="20" width="552" height="160" rx="16" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5"/>
+                      <line x1="320" y1="20" x2="320" y2="180" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5"/>
+                      <circle cx="320" cy="100" r="34" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5"/>
+                      <rect x="34" y="66" width="12" height="68" rx="3" stroke="#64D2FF" stroke-opacity="0.8" stroke-width="2"/>
+                      <rect x="594" y="66" width="12" height="68" rx="3" stroke="#64D2FF" stroke-opacity="0.8" stroke-width="2"/>
+                      <rect x="196" y="80" width="38" height="40" rx="10" fill="#2997FF" stroke="#64D2FF" stroke-width="2"/>
+                      <rect x="220" y="88" width="10" height="24" rx="4" fill="#0B0F17"/>
+                      <rect x="406" y="80" width="38" height="40" rx="10" fill="#86868B" stroke="#F5F5F7" stroke-opacity="0.8" stroke-width="2"/>
+                      <rect x="410" y="88" width="10" height="24" rx="4" fill="#111317"/>
+                      <circle cx="320" cy="100" r="9" fill="#F5F5F7"/>
+                    </svg>
+                  </div>
+
+                  <div class="project-content">
+                    <div class="project-meta">
+                      <span class="mono-muted">03 &middot; ROBOTICS &middot; TEAM BAYMAX &middot; 2ND PLACE &middot; COLLEGE EVENT</span>
+                      <span class="tag-glass">2ND PLACE</span>
+                    </div>
+
+                    <p class="mono-label team-tag">TEAM // BAYMAX</p>
+                    <h3 class="project-title">Robosoccer Robot</h3>
+                    <p class="project-description">
+                      A competition robot built from individual components for a college-level Robosoccer tournament. Working hands-on with hardware assembly, wiring discipline, and team strategy helped us bring home 2nd place.
+                    </p>
+
+                    <ul class="chip-list compact-chips" aria-label="Skills used in Robosoccer Robot">
+                      <li class="chip glass">Hardware assembly</li>
+                      <li class="chip glass">Wiring</li>
+                      <li class="chip glass">Team strategy</li>
+                    </ul>
+
+                    <div class="project-links">
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-flip-open
+                        aria-expanded="false"
+                      >
+                        Play the mini-game
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BACK FACE (hidden until card flips) -->
+                <div class="project-card__back glass" aria-hidden="true" inert>
+                  <div class="flip-back-header">
+                    <div>
+                      <span class="mono-muted">LIVE DEMO</span>
+                      <h3 class="flip-back-title">Robosoccer Robot</h3>
+                    </div>
+                    <button class="btn btn-glass glass btn-sm flip-back-btn" type="button" data-flip-close aria-label="Flip card back to project details">
+                      <span aria-hidden="true">&#8634;</span>
+                      <span>Flip back</span>
+                    </button>
+                  </div>
+                  <div class="demo-mount" data-demo-mount></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 04 — CONCEPT / PITCH: FinePrint (3-layer flip card, text-only back) -->
+            <article class="project-card" data-tilt data-demo="fineprint">
+              <div class="project-card__inner">
+                <!-- FRONT FACE -->
+                <div class="project-card__front glass">
+                  <div class="project-preview preview-fineprint" aria-hidden="true">
+                    <!-- Decorative abstract contract page + highlighted clauses + thin risk bar -->
+                    <svg class="preview-svg" viewBox="0 0 640 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="fpBg" x1="0" y1="0" x2="640" y2="200" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#0A101B"/>
+                          <stop offset="1" stop-color="#05070B"/>
+                        </linearGradient>
+                        <radialGradient id="fpGlow" cx="0.72" cy="0.3" r="0.68">
+                          <stop stop-color="#2997FF" stop-opacity="0.26"/>
+                          <stop offset="1" stop-color="#2997FF" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+                      <rect width="640" height="200" fill="url(#fpBg)"/>
+                      <rect width="640" height="200" fill="url(#fpGlow)"/>
+                      <!-- Abstract document sheet -->
+                      <rect x="200" y="20" width="240" height="160" rx="16" fill="#0B0E14" fill-opacity="0.88" stroke="#F5F5F7" stroke-opacity="0.18" stroke-width="1.5"/>
+                      <rect x="224" y="42" width="110" height="8" rx="4" fill="#F5F5F7" fill-opacity="0.55"/>
+                      <rect x="224" y="64" width="192" height="6" rx="3" fill="#86868B" fill-opacity="0.32"/>
+                      <!-- Highlighted clause lines -->
+                      <rect x="224" y="82" width="176" height="14" rx="5" fill="#2997FF" fill-opacity="0.24" stroke="#64D2FF" stroke-opacity="0.48" stroke-width="1"/>
+                      <rect x="224" y="106" width="192" height="6" rx="3" fill="#86868B" fill-opacity="0.3"/>
+                      <rect x="224" y="122" width="142" height="14" rx="5" fill="#64D2FF" fill-opacity="0.18" stroke="#64D2FF" stroke-opacity="0.38" stroke-width="1"/>
+                      <!-- Thin risk indicator bar -->
+                      <rect x="224" y="152" width="192" height="6" rx="3" fill="#F5F5F7" fill-opacity="0.12"/>
+                      <rect x="224" y="152" width="116" height="6" rx="3" fill="url(#fpRiskGrad)"/>
+                      <defs>
+                        <linearGradient id="fpRiskGrad" x1="224" y1="0" x2="340" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#2997FF"/>
+                          <stop offset="1" stop-color="#64D2FF"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+
+                  <div class="project-content">
+                    <div class="project-meta">
+                      <span class="mono-muted">04 &middot; HACKATHON &middot; TEAM OUTLIERS &middot; CONSTRUCT 2.0 (PRODUCT &times; AI, TRACK A)</span>
+                      <span class="tag-glass">Pitch / Concept</span>
+                    </div>
+
+                    <h3 class="project-title">FinePrint</h3>
+                    <p class="project-subtitle">Small Business Contract Copilot</p>
+                    <!-- EDIT: Update description or add a placement/tech stack here later if earned -->
+                    <p class="project-description">
+                      FinePrint is Team Outliers&rsquo; pitch for the coNSTruct 2.0 Product &times; AI hackathon (Track A) at Newton School of Technology. It is a Small Business Contract Copilot in AI and LegalTech for SMB operations: a business uploads a contract PDF, such as a client, vendor or lease agreement, and gets help understanding and negotiating it. An earlier version focused on insurance policies.
+                    </p>
+
+                    <ul class="chip-list compact-chips" aria-label="Domain topics for FinePrint">
+                      <li class="chip glass">AI</li>
+                      <li class="chip glass">LegalTech</li>
+                      <li class="chip glass">SMB Operations</li>
+                      <li class="chip glass">Freemium SaaS</li>
+                    </ul>
+
+                    <div class="project-links">
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-flip-open
+                        aria-expanded="false"
+                      >
+                        See the idea
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BACK FACE (Information only — no live demo) -->
+                <div class="project-card__back glass info-only-back" aria-hidden="true" inert>
+                  <div class="flip-back-header">
+                    <div>
+                      <span class="mono-muted">THE IDEA</span>
+                      <h3 class="flip-back-title">FinePrint</h3>
+                    </div>
+                    <button class="btn btn-glass glass btn-sm flip-back-btn" type="button" data-flip-close aria-label="Flip card back to project details">
+                      <span aria-hidden="true">&#8634;</span>
+                      <span>Flip back</span>
+                    </button>
+                  </div>
+
+                  <div class="idea-body">
+                    <div class="idea-section">
+                      <h4 class="mono-muted">WHAT IT DOES</h4>
+                      <p class="demo-note">A business uploads a contract PDF and gets help understanding and negotiating it.</p>
+                    </div>
+
+                    <div class="idea-section">
+                      <h4 class="mono-muted">PLANNED FEATURES</h4>
+                      <!-- EDIT: Add or remove planned feature items here -->
+                      <ul class="idea-list">
+                        <li>Clause analysis backed by evidence from the document</li>
+                        <li>An explainable Contract Risk Index</li>
+                        <li>Personalised risk assessment</li>
+                        <li>A negotiation copilot that suggests alternative clauses and drafts ready-to-edit emails</li>
+                        <li>Extraction of obligations and deadlines</li>
+                      </ul>
+                    </div>
+
+                    <div class="idea-meta-grid">
+                      <div class="idea-section">
+                        <h4 class="mono-muted">BUSINESS MODEL</h4>
+                        <p class="demo-note">Freemium SaaS</p>
+                      </div>
+                      <div class="idea-section">
+                        <h4 class="mono-muted">TEAM</h4>
+                        <!-- EDIT: Update team name or add teammate names here -->
+                        <p class="demo-note">Team Outliers</p>
+                      </div>
+                    </div>
+
+                    <div class="idea-section">
+                      <h4 class="mono-muted">NOTE</h4>
+                      <p class="demo-note">An earlier version of the idea focused on insurance policies.</p>
+                    </div>
+
+                    <p class="idea-footer">Concept stage: these are planned features, not a finished product.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 — EDUCATION SECTION (Narrow balanced timeline cards)
+         ========================================================= -->
+    <section id="education" class="section education-section" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">04</span>
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </div>
+
+        <div class="timeline" data-timeline>
+          <!-- Background track line + scroll-drawn accent progress line -->
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" data-timeline-line></div>
+          </div>
+
+          <!-- ENTRY 1 (Current): Newton School of Technology -->
+          <article class="timeline-item reveal" style="--stagger-delay: 0ms;">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass timeline-card-current">
+              <div class="card-top-row">
+                <p class="mono-muted">2026 &ndash; PRESENT</p>
+                <span class="tag-glass">CURRENT</span>
+              </div>
+              <div class="timeline-card-header">
+                <div class="timeline-card-main">
+                  <h3 class="timeline-title">Newton School of Technology</h3>
+                  <p class="timeline-degree">B.Tech in Computer Science Engineering &middot; 1st Semester</p>
+                </div>
+                <span class="timeline-side-label mono-muted">SEMESTER 1</span>
+              </div>
+              <p class="timeline-desc">
+                Building core foundations in programming, web technologies, command-line workflows, Git &amp; GitHub, and collaborative engineering.
+              </p>
+            </div>
+          </article>
+
+          <!-- ENTRY 2: BASE PU College -->
+          <article class="timeline-item reveal" style="--stagger-delay: 90ms;">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <div class="card-top-row">
+                <p class="mono-muted">2024 &ndash; 2026</p>
+              </div>
+              <div class="timeline-card-header">
+                <div class="timeline-card-main">
+                  <h3 class="timeline-title">BASE PU College</h3>
+                  <p class="timeline-degree">Class 11 &ndash; 12 &middot; State Board</p>
+                </div>
+                <span class="timeline-side-label mono-muted">CLASS 11 &ndash; 12</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ENTRY 3: Smt. Nirmala K Thakkar English Medium High School -->
+          <article class="timeline-item reveal" style="--stagger-delay: 180ms;">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <div class="card-top-row">
+                <p class="mono-muted">2019 &ndash; 2024</p>
+                <span class="timeline-location mono-muted">HUBBALLI, KARNATAKA</span>
+              </div>
+              <div class="timeline-card-header">
+                <div class="timeline-card-main">
+                  <h3 class="timeline-title">Smt. Nirmala K Thakkar English Medium High School</h3>
+                  <p class="timeline-degree">Class 6 &ndash; 10 &middot; State Board</p>
+                </div>
+                <span class="timeline-side-label mono-muted">CLASS 6 &ndash; 10</span>
+              </div>
+              <div class="timeline-chips">
+                <span class="chip glass timeline-chip">Academically inclined</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ENTRY 4: V. S. Pillay English Medium School -->
+          <article class="timeline-item reveal" style="--stagger-delay: 270ms;">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <div class="card-top-row">
+                <p class="mono-muted">2014 &ndash; 2019</p>
+                <span class="timeline-location mono-muted">HUBBALLI, KARNATAKA</span>
+              </div>
+              <div class="timeline-card-header">
+                <div class="timeline-card-main">
+                  <h3 class="timeline-title">V. S. Pillay English Medium School</h3>
+                  <p class="timeline-degree">Class 1 &ndash; 5 &middot; State Board</p>
+                </div>
+                <span class="timeline-side-label mono-muted">CLASS 1 &ndash; 5</span>
+              </div>
+              <div class="timeline-chips">
+                <span class="chip glass timeline-chip">Academically inclined</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 — ACHIEVEMENTS SECTION (Counters + Editorial glass grid)
+         ========================================================= -->
+    <section id="achievements" class="section achievements-section" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">05</span>
+          <h2 id="achievements-heading" class="section-title">Achievements</h2>
+        </div>
+
+        <!-- Animated stat counters that count up when scrolled into view -->
+        <div class="stats-row reveal" aria-label="Quick portfolio highlights">
+          <div class="stat-item glass">
+            <span class="stat-number" data-counter="9" data-suffix="">0</span>
+            <span class="mono-muted">MISSIONS DOCUMENTED</span>
+          </div>
+          <div class="stat-item glass">
+            <span class="stat-number" data-counter="2" data-suffix="">0</span>
+            <span class="mono-muted">PODIUM FINISHES</span>
+          </div>
+          <div class="stat-item glass">
+            <span class="stat-number" data-counter="6" data-suffix="+">0</span>
+            <span class="mono-muted">TECHNOLOGIES I&rsquo;M LEARNING</span>
+          </div>
+        </div>
+
+        <!-- Editorial grid: 2 real achievements -->
+        <div class="achievements-grid">
+          <article class="achievement-card glass achievement-real reveal" data-tilt>
+            <div class="card-top-row">
+              <span class="mono-muted">01 &middot; COMPETITION</span>
+              <span class="tag-glass">PODIUM</span>
+            </div>
+            <h3 class="achievement-title">2nd Place &ndash; Robo Soccer</h3>
+            <!-- EDIT: add year, team or a one-line description -->
+            <p class="achievement-sub">EDIT: add year, team or a one-line description</p>
+          </article>
+
+          <article class="achievement-card glass achievement-real reveal" data-tilt>
+            <div class="card-top-row">
+              <span class="mono-muted">02 &middot; HACKATHON</span>
+              <span class="tag-glass">PODIUM</span>
+            </div>
+            <h3 class="achievement-title">3rd Place &ndash; InnovateX Hackathon</h3>
+            <!-- EDIT: add year, team or a one-line description -->
+            <p class="achievement-sub">EDIT: add year, team or a one-line description</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 — CONTACT SECTION (Memorable serif closing)
+         ========================================================= -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <span class="section-number reveal">06 &mdash; CONTACT</span>
+        <h2 id="contact-heading" class="contact-heading reveal">Let&rsquo;s connect.</h2>
+        <p class="contact-sub reveal">
+          Always open to learning, collaborating, and talking about technology and open source.
+        </p>
+
+        <div class="contact-links reveal">
+          <!--
+            Gmail compose link:
+            - view=cm : opens the compose (new email) view
+            - fs=1    : opens compose full screen
+            - to=     : pre-fills the recipient email address
+            - su=     : pre-fills the subject line (%20 is a URL-encoded space)
+          -->
+          <a
+            class="btn btn-primary contact-pill"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=akash.iyer.27@gmail.com&amp;su=Hello%20Akash"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Email</span>
+          </a>
+
+          <a
+            class="btn btn-glass glass contact-pill"
+            href="https://github.com/akash-iyer-27"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub &rarr;</span>
+          </a>
+
+          <a
+            class="btn btn-glass glass contact-pill"
+            href="https://www.linkedin.com/in/akash-iyer-8957b9426"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>LinkedIn &rarr;</span>
+          </a>
+
+          <!-- EDIT: put your resume file path or link in data-resume-url -->
+          <a
+            id="resume-link"
+            class="btn btn-glass glass contact-pill"
+            data-resume-url="https://drive.google.com/file/d/1yoMbmm35FU7Y1bVwidX_drXV1H-MbNzb/view?usp=sharing"
+          >
+            <span id="resume-label">Resume</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <p class="contact-email-note reveal">
+          <a class="contact-email-link mono-muted" href="mailto:akash.iyer.27@gmail.com">akash.iyer.27@gmail.com</a>
+          <span class="mono-muted contact-mail-hint">&middot; or use your mail app</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal closing footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono-muted">&copy; 2026 Akash Ramanathan Iyer</p>
+      <a class="btn btn-glass glass back-to-top" href="#home" aria-label="Back to top">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript (deferred so HTML parses first) -->
+  <script src="script.js" defer></script>
+  <script src="demos.js" defer></script>
+</body>
+</html>
