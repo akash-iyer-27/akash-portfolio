@@ -60,7 +60,7 @@ const ROBOT_COLORS = {
 ## 5. Update Achievements & Stat Counters
 Open **`index.html`** and scroll to `#achievements`:
 - **Counters**: edit `data-counter="9"`, `data-counter="2"`, or `data-counter="6"` (and `data-suffix="+"`).
-- **Achievement cards 01 & 02**: search for `EDIT: add year, team or a one-line description` under *Robo Soccer* and *InnovateX Hackathon* and replace with real details.
+- **Achievement cards 01 & 02**: *2nd Place – Robo Soccer* and *3rd Place – InnovateX Hackathon* are filled in with real details; edit them directly inside `.achievements-grid` if needed.
 
 ## 6. Edit Education
 Open **`index.html`** and scroll to `#education`. All four entries use your real details (newest first):
